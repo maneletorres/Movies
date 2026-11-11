@@ -276,8 +276,7 @@ fun Grid(
 ) {
     LazyVerticalGrid(columns = GridCells.Fixed(3), modifier = modifier, state = gridState) {
         items(items = movies, key = { it.id }) { media ->
-            val rememberedMovie = rememberSaveable { media } // TODO: to check
-            with(receiver = rememberedMovie) {
+            with(receiver = media) {
                 val type: Type? =
                     when (this) {
                         is MovieModel -> Type.MOVIE

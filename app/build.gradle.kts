@@ -1,19 +1,17 @@
+import com.android.build.gradle.internal.api.BaseVariantImpl
 import java.io.FileInputStream
 import java.io.IOException
 import java.util.Locale
 import java.util.Properties
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
-    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.dagger.hilt)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.ktfmt)
-    id("kotlin-parcelize")
     alias(libs.plugins.jetbrains.kotlin.serialization)
     id("androidx.room")
     jacoco
@@ -21,7 +19,9 @@ plugins {
 
 android {
     namespace = "com.manishsputnikcorporation.movies"
-    compileSdk = 37
+    compileSdk {
+        version = release(37)
+    }
 
     defaultConfig {
         applicationId = "com.manishsputnikcorporation.movies"
@@ -31,7 +31,6 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "com.manishsputnikcorporation.movies.HiltTestRunner"
-        vectorDrawables { useSupportLibrary = true }
 
         val localProperties = Properties()
         try {
@@ -48,31 +47,26 @@ android {
             enableUnitTestCoverage = true
         }
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            optimization {
+                enable = true
+                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_21) } }
     buildFeatures { buildConfig = true }
-    packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            merges += "META-INF/LICENSE.md"
-            merges += "META-INF/LICENSE-notice.md"
-        }
+
+    sourceSets.named("androidTest") {
+        assets.directories += "$projectDir/schemas"
     }
-    sourceSets { getByName("androidTest").assets.srcDir("$projectDir/schemas") }
-    testOptions { unitTests.isReturnDefaultValues = true }
 }
 
 dependencies {
-    // region Hilt:
-    runtimeOnly(libs.dagger.hilt.android)
+    // region Hilt
+    implementation(libs.dagger.hilt.android)
     ksp(libs.dagger.hilt.android.compiler)
     // endregion
 
@@ -81,7 +75,7 @@ dependencies {
     implementation(libs.bundles.compose)
     // endregion
 
-    // region Firebase:
+    // region Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.bundles.firebase)
     // endregion
@@ -99,7 +93,7 @@ dependencies {
     implementation(libs.bundles.okhttp3)
     // endregion
 
-    // region Room:
+    // region Room
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)
     // endregion
@@ -143,8 +137,8 @@ tasks.withType(Test::class) {
 }
 
 android {
-    applicationVariants.all(
-        closureOf<com.android.build.gradle.internal.api.BaseVariantImpl> {
+    androidComponents.onVariants {
+        closureOf<BaseVariantImpl> {
             val variant =
                 this@closureOf.name.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
 
@@ -169,5 +163,6 @@ android {
                 executionData.setFrom(files(fileTree(layout.buildDirectory) { include(listOf("**/*.exec", "**/*.ec")) }))
             }
         }
-    )
-} // endregion
+    }
+}
+// endregion
