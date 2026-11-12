@@ -14,7 +14,7 @@ import javax.inject.Provider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-@Database(entities = [DatabaseMovie::class, DatabaseTV::class], version = 1, exportSchema = false)
+@Database(entities = [DatabaseMovie::class, DatabaseTV::class], version = 1)
 abstract class MediaDatabase : RoomDatabase() {
 
     abstract fun movieDao(): MovieDao

@@ -10,11 +10,11 @@ plugins {
 buildscript {
     dependencies {
         classpath(libs.androidx.room.gradle.plugin)
+        classpath(libs.kotlin.gradle.plugin) // TODO: hace falta mantener para mantner la coherencia entre dependencias
     }
 }
 
 // region Gradle versions plugin configuration:
-// https://github.com/ben-manes/gradle-versions-plugin
 versionCatalogUpdate {
     sortByKey = false
 }

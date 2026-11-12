@@ -13,7 +13,6 @@ plugins {
     alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.ktfmt)
     alias(libs.plugins.jetbrains.kotlin.serialization)
-    id("androidx.room")
     jacoco
 }
 
@@ -102,6 +101,7 @@ dependencies {
     implementation(libs.com.jakewharton.timber)
     implementation(libs.bundles.navigation)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
 
     // region Testing libraries:
     // TODO: to check these dependencies
@@ -118,7 +118,9 @@ dependencies {
     // endregion
 }
 
-room { schemaDirectory("$projectDir/schemas") }
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
 
 ktfmt {
     kotlinLangStyle()
