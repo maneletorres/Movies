@@ -1,13 +1,11 @@
 package com.manishsputnikcorporation.movies.utils.manager
 
 import android.content.Context
-import android.util.Log
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialResponse
 import androidx.credentials.PasswordCredential
 import androidx.credentials.PublicKeyCredential
 import com.google.android.gms.tasks.Task
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
@@ -25,7 +23,7 @@ interface AuthManager {
 
     fun getCurrentUser(): FirebaseUser?
 
-    fun getGoogleIdOption(): GetGoogleIdOption
+    fun getGetSignInWithGoogleOption(): GetSignInWithGoogleOption
 
     suspend fun signInAnonymously(): AuthRes<FirebaseUser>
 
@@ -45,22 +43,12 @@ class AuthManagerImpl(context: Context) : AuthManager {
 
     private val webClientId = context.getString(R.string.default_web_client_id)
 
-    private val googleIdOption: GetGoogleIdOption =
-        GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(webClientId)
-            .setAutoSelectEnabled(true)
-            // nonce string to use when generating a Google ID token
-            .setNonce("") // TODO: to apply nonce
-            .build()
-
-    // TODO: ¿como se usa esto?
-    val signInWithGoogleOption: GetSignInWithGoogleOption =
-        GetSignInWithGoogleOption.Builder(serverClientId = webClientId).setNonce("").build() // TODO: to apply nonce
+    private val googleIdOption: GetSignInWithGoogleOption =
+        GetSignInWithGoogleOption.Builder(webClientId).build()
 
     override fun getCurrentUser(): FirebaseUser? = auth.currentUser
 
-    override fun getGoogleIdOption(): GetGoogleIdOption = googleIdOption
+    override fun getGetSignInWithGoogleOption(): GetSignInWithGoogleOption = googleIdOption
 
     override suspend fun signInAnonymously(): AuthRes<FirebaseUser> =
         manageAuthResult(authResult = auth.signInAnonymously(), errorMessage = "sign_in_anonymously_error")
@@ -125,18 +113,18 @@ class AuthManagerImpl(context: Context) : AuthManager {
                         firebaseAuthWithGoogle(googleIdTokenCredential.idToken)
                     } catch (e: GoogleIdTokenParsingException) {
                         val errorMessage = "Received an invalid google id token response"
-                        Log.e("PEPE", errorMessage, e)
+                        Timber.tag("PEPE").e(e, errorMessage)
                         AuthRes.Error(errorMessage = e.message ?: errorMessage)
                     }
                 } else {
                     val errorMessage = "Unexpected type of credential"
-                    Log.e("PEPE", errorMessage)
+                    Timber.tag("PEPE").e(errorMessage)
                     AuthRes.Error(errorMessage = errorMessage)
                 }
             }
             else -> {
                 val errorMessage = "Unexpected type of credential"
-                Log.e("PEPE", errorMessage)
+                Timber.tag("PEPE").e(errorMessage)
                 AuthRes.Error(errorMessage = errorMessage)
             }
         }

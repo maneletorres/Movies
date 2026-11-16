@@ -18,8 +18,8 @@ import com.manishsputnikcorporation.movies.utils.fakeTVDetailModelId
 import com.manishsputnikcorporation.movies.utils.movieDetailsArgs
 import com.manishsputnikcorporation.movies.utils.tvDetailsArgs
 import io.mockk.*
-import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
+import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertNotNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.resetMain
@@ -30,7 +30,7 @@ import org.junit.Rule
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
-internal class GetMovieDetailUseCaseTest() {
+internal class GetMovieDetailUseCaseTest {
 
     // region Setup
     @get:Rule val coroutineTestRule = MainCoroutinesRule()

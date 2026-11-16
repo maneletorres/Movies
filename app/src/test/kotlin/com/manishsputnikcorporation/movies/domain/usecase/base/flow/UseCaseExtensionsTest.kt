@@ -23,6 +23,6 @@ internal class UseCaseExtensionsTest {
 
         val prepared = flow.prepare(input = Unit)
         assertNotNull(prepared)
-        assertEquals(prepared.first(), fakeString)
+        assertEquals(fakeString, prepared.first())
     }
 }

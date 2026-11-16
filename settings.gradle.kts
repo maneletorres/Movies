@@ -20,6 +20,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Movies"
 include(
-    ":app",
-    ":shared-test-util"
+    ":app"
 )

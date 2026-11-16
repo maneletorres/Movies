@@ -80,7 +80,7 @@ dependencies {
     // endregion
 
     // Google:
-    implementation(libs.bundles.google)
+    implementation(libs.google.id)
 
     // region Retrofit
     implementation(platform(libs.com.squareup.retrofit2.bom))
@@ -103,17 +103,10 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
 
-    // region Testing libraries:
-    // TODO: to check these dependencies
-    testImplementation(project(":shared-test-util"))
-    testImplementation(kotlin("test"))
+    // region Testing
     testImplementation(libs.bundles.unit.testing)
-
-    androidTestImplementation(project(":shared-test-util"))
-    androidTestImplementation(kotlin("test"))
     androidTestImplementation(libs.bundles.android.testing)
     androidTestImplementation(libs.bundles.androidx.testing)
-
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     // endregion
 }

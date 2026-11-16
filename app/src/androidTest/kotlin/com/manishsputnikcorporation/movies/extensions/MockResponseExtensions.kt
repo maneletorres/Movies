@@ -11,9 +11,7 @@ fun MockResponse.fromJson(jsonFile: String): MockResponse = setBody(readJsonFile
 fun readJsonFile(jsonFilePath: String): String {
     val context = InstrumentationRegistry.getInstrumentation().context
 
-    var br: BufferedReader? = null
-    try {
-        br = BufferedReader(InputStreamReader(context.assets.open(jsonFilePath), UTF_8))
+        val br = BufferedReader(InputStreamReader(context.assets.open(jsonFilePath), UTF_8))
         var line: String?
         val text = StringBuilder()
 
@@ -23,7 +21,5 @@ fun readJsonFile(jsonFilePath: String): String {
         } while (line != null)
         br.close()
         return text.toString()
-    } finally {
-        br?.close()
-    }
+
 }

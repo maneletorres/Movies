@@ -3,15 +3,11 @@ package com.manishsputnikcorporation.movies.network
 import android.content.Context
 import android.content.Context.CONNECTIVITY_SERVICE
 import android.net.ConnectivityManager
-import android.net.ConnectivityManager.TYPE_WIFI
 import android.net.NetworkCapabilities.TRANSPORT_CELLULAR
 import android.net.NetworkCapabilities.TRANSPORT_WIFI
-import android.os.Build.VERSION_CODES.LOLLIPOP_MR1
-import android.os.Build.VERSION_CODES.M
 import com.manishsputnikcorporation.movies.domain.error.exception.NetworkException
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.jvm.Throws
 
 interface NetworkManager {
 
@@ -19,7 +15,7 @@ interface NetworkManager {
     @Throws(NetworkException::class) fun checkConnectivity()
 
     /**
-     * Returns if the active network has [TRANSPORT_WIFI] from [M] or is [TYPE_WIFI] up to [LOLLIPOP_MR1] or throws a [NetworkException] if
+     * Returns if the active network has [TRANSPORT_WIFI] or throws a [NetworkException] if
      * there isn't Internet.
      */
     @Throws(NetworkException::class) fun checkWiFi(): Boolean
@@ -53,7 +49,7 @@ class NetworkManagerImpl @Inject constructor(private val context: Context) : Net
             }
         }
 
-        /** Returns if the active network has [TRANSPORT_WIFI] or is [TYPE_WIFI] up to [LOLLIPOP_MR1] given a [context]. */
+        /** Returns if the active network has [TRANSPORT_WIFI] given a [context]. */
         private fun isWiFiConnected(context: Context): Boolean {
             with(getActiveNetwork(context)) {
                 val activeNetwork = activeNetwork ?: return false

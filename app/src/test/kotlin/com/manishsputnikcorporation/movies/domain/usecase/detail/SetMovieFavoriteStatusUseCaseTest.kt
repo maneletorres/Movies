@@ -16,8 +16,8 @@ import com.manishsputnikcorporation.movies.utils.fakeTVDetailModelId
 import com.manishsputnikcorporation.movies.utils.movieDetailsArgs
 import com.manishsputnikcorporation.movies.utils.tvDetailsArgs
 import io.mockk.*
+import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
-import kotlin.test.assertEquals
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.resetMain

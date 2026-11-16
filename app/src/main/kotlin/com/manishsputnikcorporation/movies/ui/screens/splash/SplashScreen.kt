@@ -29,6 +29,7 @@ import com.manishsputnikcorporation.movies.R
 import com.manishsputnikcorporation.movies.ui.theme.MediaTheme
 import com.manishsputnikcorporation.movies.utils.annotations.UiModePreviews
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun SplashScreen(splashViewModel: SplashViewModel, onNavigation: () -> Unit) {
@@ -41,7 +42,7 @@ fun SplashScreen(splashViewModel: SplashViewModel, onNavigation: () -> Unit) {
 fun SplashScreenContent(onNavigation: () -> Unit = {}) {
     LaunchedEffect(key1 = true) {
         // TODO: to implement resource load
-        delay(3000)
+        delay(3000.milliseconds)
         onNavigation()
     }
 

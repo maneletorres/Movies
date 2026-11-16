@@ -14,8 +14,4 @@ interface FlowUseCaseExceptionDelegate {
     fun <T> Flow<T>.catchIfNot(type: GlobalErrorType, block: () -> T): Flow<T> = catch { cause: Throwable ->
         if (globalErrorMapper.map(cause) != type) emit(block()) else throw cause
     }
-
-    fun <T> Flow<T>.catchIf(type: GlobalErrorType, block: () -> T): Flow<T> = catch { cause: Throwable ->
-        if (globalErrorMapper.map(cause) == type) emit(block()) else throw cause
-    }
 }

@@ -13,9 +13,9 @@ import com.manishsputnikcorporation.movies.utils.fake.fakeDatabaseMovies
 import com.manishsputnikcorporation.movies.utils.fake.fakeMoviesDto
 import com.manishsputnikcorporation.movies.utils.fakeCustomError
 import io.mockk.*
+import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertTrue
 import kotlin.collections.isNotEmpty
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.After

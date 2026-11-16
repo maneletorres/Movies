@@ -4,9 +4,9 @@ import com.manishsputnikcorporation.movies.data.remote.base.RemoteDataSourceImpl
 import com.manishsputnikcorporation.movies.utils.extensions.isSuccess
 import com.manishsputnikcorporation.movies.utils.extensions.mapSuccess
 import com.manishsputnikcorporation.movies.utils.fake.fakeDatabaseMovie
-import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 

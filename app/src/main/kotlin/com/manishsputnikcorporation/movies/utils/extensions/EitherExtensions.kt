@@ -87,22 +87,6 @@ inline fun <T1, E1, T2, E2> Either<T1, E1>.then(onSuccess: (T1) -> Either<T2, E2
 
 // endregion
 
-// region Retrieve
-fun <T, E> Either<T, E>.getOrNull() = if (this is Either.Success) data else null
-
-fun <T, E> Either<T, E>.getOrThrow() = if (this is Either.Success) data else error("Response must be Success")
-
-fun <T, E> Either<T, E>.getOrElse(value: T) = if (this is Either.Success) data else value
-
-@OptIn(ExperimentalContracts::class)
-inline fun <T, E> Either<T, E>.getOrElse(action: () -> T): T {
-    contract { callsInPlace(action, AT_MOST_ONCE) }
-
-    return if (this is Either.Success) data else action()
-}
-
-// endregion
-
 // region Checks
 inline val Either<*, *>.isSuccess
     get() = this is Either.Success

@@ -41,7 +41,7 @@ class RetrofitServiceExecutor @Inject constructor(private val networkManager: Ne
                 is JsonDataException,
                 is IOException -> {
                     Timber.e(logTag, ex.toString())
-                    throw ServiceException(ex.message ?: "", url)
+                    throw ServiceException(ex.message ?: "")
                 }
                 else -> throw ex
             }

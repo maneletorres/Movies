@@ -1,9 +1,6 @@
 package com.manishsputnikcorporation.movies.ui.navigation
 
-import androidx.navigation.NavType
-import androidx.navigation.navArgument
-
-/** Contract for information needed on every Movies navigation destination */
+/** Contract for information needed on every Movie navigation destination */
 // TODO: to rename to AppScreens?
 interface MoviesDestination {
     val route: String
@@ -32,9 +29,4 @@ object MoviesHome : MoviesDestination {
 
 object MovieDetail : MoviesDestination {
     override val route: String = "detail_screen"
-    const val MOVIE_ID_ARG = "movie_id"
-    const val TYPE_ARG = "type"
-    val routeWithArgs = "$route/{$MOVIE_ID_ARG}"
-    val arguments =
-        listOf(navArgument(name = MOVIE_ID_ARG) { type = NavType.IntType }, navArgument(name = TYPE_ARG) { type = NavType.StringType })
 }

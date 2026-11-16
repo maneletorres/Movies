@@ -11,8 +11,8 @@ import com.manishsputnikcorporation.movies.utils.enums.Type.TV
 import com.manishsputnikcorporation.movies.utils.fake.fakeMovieModels
 import com.manishsputnikcorporation.movies.utils.fake.fakeTVModels
 import io.mockk.*
+import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
-import kotlin.test.assertEquals
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flow

@@ -1,6 +1,6 @@
 package com.manishsputnikcorporation.movies.data.local
 
-import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+//import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
@@ -26,7 +26,7 @@ import org.junit.Test
 class TVLocalDataSourceImplTest {
 
     // region Setup
-    @get:Rule val instantExecutorRule = InstantTaskExecutorRule()
+//    @get:Rule val instantExecutorRule = InstantTaskExecutorRule()
 
     @Inject @TestDatabase lateinit var db: MediaDatabase
     private lateinit var tvDao: TVDao

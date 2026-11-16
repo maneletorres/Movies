@@ -17,14 +17,21 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -38,20 +45,40 @@ import com.manishsputnikcorporation.movies.R
 import com.manishsputnikcorporation.movies.ui.screens.splash.MoviesLogo
 import com.manishsputnikcorporation.movies.ui.theme.MediaTheme
 import com.manishsputnikcorporation.movies.utils.annotations.UiModePreviews
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(loginViewModel: LoginViewModel, onNavigation: (String, String) -> Unit = { _, _ -> }) {
+    val hotState: SnackbarHostState = remember { SnackbarHostState() }
+
     loginViewModel.trackScreen()
+
+    val resources = LocalResources.current
+    LaunchedEffect(key1 = Unit) {
+        loginViewModel.loginEvent.collectLatest { errorMessage ->
+            hotState.showSnackbar(
+                message = errorMessage,
+                actionLabel = resources.getString(R.string.close_message),
+                duration = SnackbarDuration.Long,
+            )
+        }
+    }
 
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    LoginScreenContent(
-        onIncognitoSignUp = { scope.launch { loginViewModel.incognitoSignIn(onNavigation = onNavigation) } },
-        onEmailSignUpClick = { loginViewModel.navigateToSignUpScreen(onNavigation) },
-        onForgottenPasswordClick = { loginViewModel.navigateToPasswordRecoveryScreen(onNavigation) },
-        onGoogleSignUpClick = { loginViewModel.launchGoogleSignIn(context = context, onNavigation = onNavigation) },
-    )
+    Scaffold(
+        snackbarHost = { SnackbarHost(hostState = hotState) }
+    ) { contentPadding ->
+            LoginScreenContent(
+                modifier = Modifier.padding(contentPadding),
+                onIncognitoSignUp = { scope.launch { loginViewModel.incognitoSignIn(onNavigation = onNavigation) } },
+                onEmailSignUpClick = { loginViewModel.navigateToSignUpScreen(onNavigation) },
+                onForgottenPasswordClick = { loginViewModel.navigateToPasswordRecoveryScreen(onNavigation) },
+                onGoogleSignUpClick = { loginViewModel.launchGoogleSignIn(context = context, onNavigation = onNavigation) },
+            )
+    }
+
 }
 
 @Composable

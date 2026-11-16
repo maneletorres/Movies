@@ -2,12 +2,10 @@ package com.manishsputnikcorporation.movies.domain.error.exception
 
 import java.lang.Exception
 
-abstract class GenericException(message: String, val url: String? = null) : Exception(message)
+abstract class GenericException(message: String) : Exception(message)
 
 class NetworkException(message: String) : GenericException(message)
 
-class ServiceException(message: String, url: String?) : GenericException(message, url)
-
-class TimeOutException(message: String, url: String? = null) : GenericException(message, url)
+class ServiceException(message: String) : GenericException(message)
 
 class UnauthorizedException(message: String) : GenericException(message)

@@ -13,11 +13,11 @@ import com.manishsputnikcorporation.movies.utils.fake.fakeDatabaseTVs
 import com.manishsputnikcorporation.movies.utils.fake.fakeTVsDto
 import com.manishsputnikcorporation.movies.utils.fakeCustomError
 import io.mockk.*
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 

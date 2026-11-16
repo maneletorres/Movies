@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.GetCredentialResponse
-import androidx.credentials.exceptions.GetCredentialException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -19,6 +18,9 @@ import com.manishsputnikcorporation.movies.utils.manager.AnalyticsManager
 import com.manishsputnikcorporation.movies.utils.manager.AuthManager
 import com.manishsputnikcorporation.movies.utils.manager.AuthRes
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -26,6 +28,9 @@ import timber.log.Timber
 @HiltViewModel
 class LoginViewModel @Inject constructor(private val analyticsManager: AnalyticsManager, private val authManager: AuthManager) :
     ViewModel() {
+
+    private val _loginEvent: Channel<String> = Channel()
+    val loginEvent: Flow<String> = _loginEvent.receiveAsFlow()
 
     @SuppressLint("ComposableNaming") @Composable fun trackScreen() = analyticsManager.trackScreen(screenName = LoginScreen.route)
 
@@ -39,7 +44,7 @@ class LoginViewModel @Inject constructor(private val analyticsManager: Analytics
             }
             is AuthRes.Error -> {
                 analyticsManager.trackError(errorType = result.errorMessage)
-                // TODO: show Snackbar
+                _loginEvent.send(element = result.errorMessage)
             }
         }
     }
@@ -56,7 +61,7 @@ class LoginViewModel @Inject constructor(private val analyticsManager: Analytics
 
     fun launchGoogleSignIn(context: Context, onNavigation: (String, String) -> Unit) {
         val request: GetCredentialRequest =
-            GetCredentialRequest.Builder().addCredentialOption(credentialOption = authManager.getGoogleIdOption()).build()
+            GetCredentialRequest.Builder().addCredentialOption(credentialOption = authManager.getGetSignInWithGoogleOption()).build()
 
         viewModelScope.launch {
             // TODO: mantener esto en estado para luego cerrarlo con credentialManager.clearCredentialState(clearRequest)
@@ -70,17 +75,20 @@ class LoginViewModel @Inject constructor(private val analyticsManager: Analytics
                         analyticsManager.trackEvent(eventName = FirebaseAnalytics.Event.LOGIN, params = Bundle())
                         onNavigation(MoviesHome.route, LoginScreen.route)
                     }
-                    is AuthRes.Error -> {
-                        Timber.e(javaClass.simpleName, "Exception: ${result.errorMessage}")
-                        analyticsManager.trackError(errorType = result.errorMessage)
-                        // TODO: show Snackbar
-                    }
+                    is AuthRes.Error -> result.errorMessage.sendErrorEvent()
                 }
-            } catch (e: GetCredentialException) {
-                Timber.e(javaClass.simpleName, "Exception: ${e.message}")
-                analyticsManager.trackError(errorType = e.message.orEmpty())
-                // TODO: show Snackbar
+            } catch (e: Exception) {
+                e.message.sendErrorEvent()
             }
         }
     }
+
+    // region Helper methods
+    private suspend fun String?.sendErrorEvent() {
+        val errorMessage = orEmpty()
+        Timber.e(javaClass.simpleName, "Exception: $errorMessage")
+        analyticsManager.trackError(errorType = errorMessage)
+        _loginEvent.send(element = errorMessage)
+    }
+    // endregion
 }

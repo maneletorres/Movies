@@ -15,7 +15,6 @@ import com.manishsputnikcorporation.movies.utils.fake.fakeTVModels
 import com.manishsputnikcorporation.movies.utils.manager.AnalyticsManager
 import com.manishsputnikcorporation.movies.utils.manager.AuthManager
 import io.mockk.*
-import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flow
@@ -23,6 +22,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -87,7 +87,7 @@ internal class HomeViewModelTest(private val searchType: Type) {
                 assertTrue(awaitItem() is Loading)
                 with(receiver = awaitItem()) {
                     assertTrue(this is Data)
-                    assertEquals(expected, mediaModelList)
+                    assertEquals(expected, (this as Data).mediaModelList)
                 }
                 coVerify(exactly = 1) { authManager.getCurrentUser() }
                 confirmVerified(authManager)
@@ -128,7 +128,7 @@ internal class HomeViewModelTest(private val searchType: Type) {
                 assertTrue(awaitItem() is Idle)
                 with(receiver = awaitItem()) {
                     assertTrue(this is Data)
-                    assertEquals(expected, mediaModelList)
+                    assertEquals(expected, (this as Data).mediaModelList)
                 }
                 coVerify(exactly = 1) { authManager.getCurrentUser() }
                 confirmVerified(authManager)
@@ -168,7 +168,7 @@ internal class HomeViewModelTest(private val searchType: Type) {
                 assertTrue(awaitItem() is Idle)
                 with(receiver = awaitItem()) {
                     assertTrue(this is Data)
-                    assertEquals(expected, mediaModelList)
+                    assertEquals(expected, (this as Data).mediaModelList)
                 }
                 cancelAndConsumeRemainingEvents()
             }
