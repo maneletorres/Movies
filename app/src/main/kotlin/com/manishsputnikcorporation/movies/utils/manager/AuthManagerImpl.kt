@@ -72,7 +72,6 @@ class AuthManagerImpl(context: Context) : AuthManager {
     }
 
     override suspend fun signInWithGoogle(result: GetCredentialResponse): AuthRes<FirebaseUser?> =
-        // TODO: podríamos prescidir de este doble mecanismo de seguridad perfectamente...
         try {
             handleSignIn(result = result)
         } catch (e: Exception) {
